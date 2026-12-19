@@ -1,0 +1,6 @@
+rating_code,rating_name,min_viewer_age,regulatory_board,compliance_mandatory
+G,General All Ages,0,GLOBAL_STANDARDS,False
+PG,Parental Guidance Suggested,8,GLOBAL_STANDARDS,False
+PG-13,Teen 13+ Content Advisory,13,MPAA_OFCOM_HARMONIZED,True
+TV-14,Mature Teen 14+Watershed,14,FCC_OFCOM_FSK,True
+R-18,Restricted Adult 18+ PIN Required,18,STATUTORY_AGE_GATE,True

@@ -1,0 +1,24 @@
+command:
+  - "streamlit"
+  - "run"
+  - "app.py"
+
+env:
+  - name: DATABRICKS_CATALOG
+    value: "amit_kundu"
+  - name: DATABRICKS_BRONZE_SCHEMA
+    value: "bronze"
+  - name: DATABRICKS_SILVER_SCHEMA
+    value: "silver"
+  - name: DATABRICKS_GOLD_SCHEMA
+    value: "gold"
+  - name: DATABRICKS_VOLUME
+    value: "raw_landing"
+  - name: LAKEHOUSE_BACKEND
+    value: "databricks"
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: "sql-warehouse"
+  - name: DATABRICKS_AI_GATEWAY_URL
+    value: "https://dbc-a1adf718-02a7.cloud.databricks.com/ai-gateway/mlflow/v1"
+  - name: DATABRICKS_AI_MODEL
+    value: "system.ai.claude-sonnet-5-5"

@@ -1,0 +1,1286 @@
+{
+  "batch_id": "batch_002_fault",
+  "batch_is_anomalous": true,
+  "records": {
+    "REC-B2-0001": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0002": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0003": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0004": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0005": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0006": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0007": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0008": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0009": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0010": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0011": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0012": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0013": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0014": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0015": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0016": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0017": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0018": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0019": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0020": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0021": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0022": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0023": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0024": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0025": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0026": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0027": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0028": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0029": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0030": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0031": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0032": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0033": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0034": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0035": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0036": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0037": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0038": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0039": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0040": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0041": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0042": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0043": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0044": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0045": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0046": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0047": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0048": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0049": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0050": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0051": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0052": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0053": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0054": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0055": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0056": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0057": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0058": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0059": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0060": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0061": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0062": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0063": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0064": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0065": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0066": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0067": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0068": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0069": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0070": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0071": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0072": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0073": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0074": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0075": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0076": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0077": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0078": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0079": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0080": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0081": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0082": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0083": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0084": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0085": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0086": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0087": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0088": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0089": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0090": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0091": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0092": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0093": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0094": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0095": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0096": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0097": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0098": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0099": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0100": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0101": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0102": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0103": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0104": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0105": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0106": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0107": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0108": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0109": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0110": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0111": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0112": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0113": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0114": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0115": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0116": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0117": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0118": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0119": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0120": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0121": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0122": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0123": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0124": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0125": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0126": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0127": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0128": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0129": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0130": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0131": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0132": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0133": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0134": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0135": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0136": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0137": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0138": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0139": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0140": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0141": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0142": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0143": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0144": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0145": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0146": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0147": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0148": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0149": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0150": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0151": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0152": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0153": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0154": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0155": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0156": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0157": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0158": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0159": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0160": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0161": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0162": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0163": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0164": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0165": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0166": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0167": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0168": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0169": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0170": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0171": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0172": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0173": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0174": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0175": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0176": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0177": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0178": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0179": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0180": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0181": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0182": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0183": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0184": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0185": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0186": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0187": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0188": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0189": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0190": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0191": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0192": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0193": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0194": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0195": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0196": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0197": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0198": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0199": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0200": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0201": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0202": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0203": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0204": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0205": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0206": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0207": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0208": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0209": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0210": {
+      "fault_type": "NONE",
+      "high_risk": 0
+    },
+    "REC-B2-0211": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0212": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0213": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0214": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0215": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0216": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0217": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0218": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0219": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0220": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0221": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0222": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0223": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0224": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0225": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0226": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0227": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0228": {
+      "fault_type": "SCHEMA_EVOLUTION",
+      "high_risk": 0
+    },
+    "REC-B2-0229": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0230": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0231": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0232": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0233": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0234": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0235": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0236": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0237": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0238": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0239": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0240": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0241": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0242": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0243": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0244": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0245": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-0246": {
+      "fault_type": "FRESHNESS_SLA_BREACH",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0247": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0248": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0249": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0250": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0251": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0252": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0253": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0254": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0255": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0256": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0257": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0258": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0259": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0260": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0261": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0262": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0263": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0264": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0265": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0266": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0267": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0268": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0269": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0270": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0271": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0272": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0273": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-DUP-0274": {
+      "fault_type": "DUPLICATE_BURST",
+      "high_risk": 0
+    },
+    "REC-B2-0275": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0276": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0277": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0278": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0279": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0280": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0281": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0282": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0283": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0284": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0285": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0286": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0287": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0288": {
+      "fault_type": "UNMAPPED_REFERENCE_HIGH_EXPOSURE",
+      "high_risk": 1
+    },
+    "REC-B2-0289": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0290": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0291": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0292": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0293": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0294": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0295": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0296": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0297": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0298": {
+      "fault_type": "BROKEN_HIERARCHY_DEPENDENCY",
+      "high_risk": 1
+    },
+    "REC-B2-0299": {
+      "fault_type": "NEGATIVE_HIGH_VALUE_SETTLEMENT",
+      "high_risk": 1
+    },
+    "REC-B2-0300": {
+      "fault_type": "NEGATIVE_HIGH_VALUE_SETTLEMENT",
+      "high_risk": 1
+    },
+    "REC-B2-0301": {
+      "fault_type": "NEGATIVE_HIGH_VALUE_SETTLEMENT",
+      "high_risk": 1
+    },
+    "REC-B2-0302": {
+      "fault_type": "NEGATIVE_HIGH_VALUE_SETTLEMENT",
+      "high_risk": 1
+    },
+    "REC-B2-0303": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0304": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0305": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0306": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0307": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0308": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0309": {
+      "fault_type": "MINOR_DOMAIN_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0310": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0311": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0312": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0313": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0314": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0315": {
+      "fault_type": "MINOR_COMPLETENESS_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0316": {
+      "fault_type": "MINOR_TIMESTAMP_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0317": {
+      "fault_type": "MINOR_TIMESTAMP_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0318": {
+      "fault_type": "MINOR_TIMESTAMP_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0319": {
+      "fault_type": "MINOR_TIMESTAMP_DEFECT",
+      "high_risk": 0
+    },
+    "REC-B2-0320": {
+      "fault_type": "MINOR_TIMESTAMP_DEFECT",
+      "high_risk": 0
+    }
+  }
+}

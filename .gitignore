@@ -1,0 +1,33 @@
+# Local tooling, virtual environment & Databricks CLI cache
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.databrickscfg
+.databricks/
+.env
+*.log
+
+# Local SQLite database files
+*.db
+data/*.db
+
+# Local helper scripts, shell wrappers & presentation/narration docs
+scripts/
+DEMO_SCRIPT.md
+*.ps1
+*.sh
+*.bat
+
+# Media, audio, video & slide deck artifacts
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.webm
+*.pptx
+*.pdf
+artifacts/video_build/
+artifacts/video_frames/

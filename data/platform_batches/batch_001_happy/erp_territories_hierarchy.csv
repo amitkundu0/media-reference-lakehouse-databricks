@@ -1,0 +1,22 @@
+territory_code,territory_name,parent_territory_code,iso_region,global_macro_region,royalty_withholding_rate,is_active,effective_from
+GLOBAL,Global Media Rights Root,,GLOBAL,GLOBAL,0.0,True,2025-01-01
+NAM,North America,GLOBAL,NAM,NAM,0.0,True,2025-01-01
+EMEA,Europe Middle East Africa,GLOBAL,EMEA,EMEA,0.0,True,2025-01-01
+APAC,Asia Pacific,GLOBAL,APAC,APAC,0.0,True,2025-01-01
+LATAM,Latin America,GLOBAL,LATAM,LATAM,0.0,True,2025-01-01
+NAM_USCA,US & Canada Cluster,NAM,NAM-NORTH,NAM,0.0,True,2025-01-01
+EMEA_WEST,Western Europe Cluster,EMEA,EU-WEST,EMEA,0.05,True,2025-01-01
+EMEA_BENELUX,Benelux Rights Cluster,EMEA,EU-BNL,EMEA,0.05,True,2025-01-01
+EMEA_NORDICS,Nordic & Baltic Cluster,EMEA,EU-NORDIC,EMEA,0.04,True,2025-01-01
+APAC_EAST,East Asia & Oceania,APAC,APAC-EAST,APAC,0.08,True,2025-01-01
+LATAM_SOUTH,Southern Cone & Brazil,LATAM,LATAM-SOUTH,LATAM,0.1,True,2025-01-01
+US,United States,NAM_USCA,ISO-US,NAM,0.0,True,2025-01-01
+CA,Canada,NAM_USCA,ISO-CA,NAM,0.05,True,2025-01-01
+GB,United Kingdom & Ireland,EMEA_WEST,ISO-GB,EMEA,0.05,True,2025-01-01
+DE,Germany Austria Switzerland,EMEA_WEST,ISO-DE,EMEA,0.06,True,2025-01-01
+FR,France & Monaco,EMEA_WEST,ISO-FR,EMEA,0.06,True,2025-01-01
+BENELUX,Belgium Netherlands Luxembourg,EMEA_BENELUX,ISO-BNL,EMEA,0.05,True,2025-01-01
+SE_NO_FI,Sweden Norway Finland,EMEA_NORDICS,ISO-NORD,EMEA,0.04,True,2025-01-01
+JP,Japan,APAC_EAST,ISO-JP,APAC,0.1,True,2025-01-01
+AU,Australia & New Zealand,APAC_EAST,ISO-AU,APAC,0.05,True,2025-01-01
+BR,Brazil,LATAM_SOUTH,ISO-BR,LATAM,0.12,True,2025-01-01

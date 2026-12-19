@@ -1,0 +1,123 @@
+bundle:
+  name: media_ref_lakehouse_mvp
+
+variables:
+  catalog:
+    description: "Unity Catalog strictly scoped to amit_kundu"
+    default: "amit_kundu"
+  bronze_schema:
+    description: "Bronze Medallion schema inside amit_kundu"
+    default: "bronze"
+  silver_schema:
+    description: "Silver Medallion schema inside amit_kundu"
+    default: "silver"
+  gold_schema:
+    description: "Gold Medallion schema inside amit_kundu"
+    default: "gold"
+  warehouse_id:
+    description: "Serverless 2X-Small SQL Warehouse ID (amit_kundu)"
+    default: "382502c37179ac03"
+  dashboard_id:
+    description: "Published Lakeview AI/BI Dashboard ID"
+    default: "01f1fb7b22de1a81a64c7af3e78dbfdb"
+  app_name:
+    description: "Workspace-global Databricks App name (<= 30 chars)"
+    default: "media-ref-${workspace.current_user.domain_friendly_name}"
+
+resources:
+  pipelines:
+    media_medallion_sdp_pipeline:
+      name: "amit_media_medallion_sdp_pipeline"
+      catalog: ${var.catalog}
+      schema: ${var.bronze_schema}
+      serverless: true
+      continuous: false
+      channel: "CURRENT"
+      libraries:
+        - glob:
+            include: pipelines/media_medallion_sdp/**
+
+  jobs:
+    media_reference_e2e_lakehouse_job:
+      name: "amit_media_reference_e2e_lakehouse_job"
+      description: "End-to-end Serverless Lakeflow DAG: Bronze/Silver/Gold Medallion + SDP Auto Loader + Metadata DQ + DS Risk + Unity AI Gateway + Steward Governance + Lakeview Refresh"
+      performance_target: "PERFORMANCE_OPTIMIZED"
+      environments:
+        - environment_key: "default"
+          spec:
+            client: "4"
+            dependencies:
+              - "pyyaml==6.0.2"
+              - "scikit-learn==1.5.2"
+              - "databricks-sdk>=0.40.0"
+      tasks:
+        - task_key: "bootstrap_and_happy_ingest"
+          environment_key: "default"
+          spark_python_task:
+            python_file: src/databricks_job_tasks.py
+            parameters:
+              - "--step"
+              - "bootstrap_and_happy"
+
+        - task_key: "refresh_sdp_medallion_pipeline"
+          depends_on:
+            - task_key: "bootstrap_and_happy_ingest"
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.media_medallion_sdp_pipeline.id}
+            full_refresh: false
+
+        - task_key: "fault_injection_ds_and_ai_copilot"
+          depends_on:
+            - task_key: "bootstrap_and_happy_ingest"
+          environment_key: "default"
+          spark_python_task:
+            python_file: src/databricks_job_tasks.py
+            parameters:
+              - "--step"
+              - "fault_ds_ai"
+
+        - task_key: "controlled_governance_dryrun_and_replay"
+          depends_on:
+            - task_key: "refresh_sdp_medallion_pipeline"
+            - task_key: "fault_injection_ds_and_ai_copilot"
+          environment_key: "default"
+          spark_python_task:
+            python_file: src/databricks_job_tasks.py
+            parameters:
+              - "--step"
+              - "governance_remediation"
+
+        - task_key: "sql_conservation_audit_gate"
+          depends_on:
+            - task_key: "controlled_governance_dryrun_and_replay"
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: pipelines/verify_conservation_audit.sql
+              source: WORKSPACE
+
+  apps:
+    media_governance_console:
+      name: ${var.app_name}
+      description: "Media Reference, Hierarchy & Controlled Governance Copilot on amit_kundu.{bronze,silver,gold}"
+      source_code_path: .
+      resources:
+        - name: "sql-warehouse"
+          description: "Serverless SQL Warehouse amit_kundu for Unity Catalog queries"
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: "CAN_USE"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-a1adf718-02a7.cloud.databricks.com
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-a1adf718-02a7.cloud.databricks.com
+      root_path: /Workspace/Users/amit.kundu@diggibyte.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      app_name: "amit-media-ref-copilot"

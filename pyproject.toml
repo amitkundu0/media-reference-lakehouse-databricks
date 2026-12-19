@@ -1,0 +1,9 @@
+[project]
+name = "media-ref-lakehouse-mvp"
+version = "1.0.0"
+description = "Media Reference, Hierarchy & Operational Harmonization Lakehouse MVP on Databricks Unity Catalog (amit_kundu.{bronze,silver,gold})"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

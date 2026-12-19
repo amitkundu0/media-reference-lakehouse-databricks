@@ -1,0 +1,13 @@
+databricks-sdk>=0.40.0
+databricks-sql-connector>=3.7.0
+openai>=1.50.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pyyaml>=6.0.1
+pydantic>=2.7.0
+streamlit>=1.38.0
+plotly>=5.22.0
+requests>=2.31.0
+pytest>=8.0.0

@@ -1,0 +1,142 @@
+version: "1.0.0"
+platform: "Media Reference & Operational Harmonization Lakehouse"
+catalog: "amit_kundu"
+medallion_schemas:
+  bronze: "bronze"
+  silver: "silver"
+  gold: "gold"
+
+sla_policies:
+  partner_events_freshness_grace_hours: 12.0
+  partner_events_freshness_breach_hours: 24.0
+  max_duplicate_rate_warn: 0.05
+  max_duplicate_rate_fail: 0.08
+  allowed_currencies:
+    - "USD"
+    - "EUR"
+    - "GBP"
+    - "JPY"
+    - "SEK"
+    - "AUD"
+    - "INR"
+  expected_partner_event_fields:
+    - "record_id"
+    - "event_id"
+    - "partner_id"
+    - "payload_version"
+    - "asset_id"
+    - "content_title"
+    - "genre_code"
+    - "partner_territory_code"
+    - "partner_channel_code"
+    - "partner_rating_code"
+    - "currency_code"
+    - "impressions"
+    - "gross_revenue_usd"
+    - "royalty_settlement_usd"
+    - "event_ts"
+    - "ingest_ts"
+  expected_payload_versions:
+    - "v1.0"
+    - "v1.1"
+
+rules:
+  - rule_id: "DQ-SCH-001"
+    rule_name: "Partner Payload Schema Drift & Unexpected Fields Check"
+    dimension: "SCHEMA"
+    target_feed: "partner_media_events"
+    severity: "WARNING"
+    failure_category: "SCHEMA_EVOLUTION"
+    rule_expression: "unexpected_fields == '{}' AND payload_version IN ('v1.0', 'v1.1')"
+    threshold: 0.99
+    active: true
+
+  - rule_id: "DQ-SCH-002"
+    rule_name: "Mandatory Structural Type & Timestamp Parse Validity"
+    dimension: "SCHEMA"
+    target_feed: "partner_media_events"
+    severity: "CRITICAL"
+    failure_category: "SOURCE_DATA_DEFECT"
+    rule_expression: "TRY_PARSE_TIMESTAMP(event_ts) IS NOT NULL AND TRY_CAST(gross_revenue_usd AS DOUBLE) IS NOT NULL"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-CMP-001"
+    rule_name: "Required Operational & Reference Keys Non-Null"
+    dimension: "COMPLETENESS"
+    target_feed: "partner_media_events"
+    severity: "CRITICAL"
+    failure_category: "SOURCE_DATA_DEFECT"
+    rule_expression: "event_id IS NOT NULL AND asset_id IS NOT NULL AND partner_territory_code IS NOT NULL AND partner_channel_code IS NOT NULL AND partner_rating_code IS NOT NULL"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-CMP-002"
+    rule_name: "Monetary & Impression Domain Validity (Non-Negative & ISO Currency)"
+    dimension: "COMPLETENESS"
+    target_feed: "partner_media_events"
+    severity: "CRITICAL"
+    failure_category: "SOURCE_DATA_DEFECT"
+    rule_expression: "gross_revenue_usd >= 0 AND royalty_settlement_usd >= 0 AND impressions > 0 AND currency_code IN allowed_currencies"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-UNQ-001"
+    rule_name: "Event Natural Key Uniqueness & Duplicate Burst Threshold"
+    dimension: "UNIQUENESS"
+    target_feed: "partner_media_events"
+    severity: "HIGH"
+    failure_category: "TRANSIENT_TECHNICAL"
+    rule_expression: "COUNT(DISTINCT event_id) / COUNT(*) >= 0.92"
+    threshold: 0.92
+    active: true
+
+  - rule_id: "DQ-FRS-001"
+    rule_name: "Partner Event Arrival SLA Freshness (<= 24 Hours)"
+    dimension: "FRESHNESS"
+    target_feed: "partner_media_events"
+    severity: "HIGH"
+    failure_category: "TRANSIENT_TECHNICAL"
+    rule_expression: "TIMESTAMPDIFF(HOUR, event_ts, ingest_ts) <= 24.0"
+    threshold: 0.95
+    active: true
+
+  - rule_id: "DQ-REC-001"
+    rule_name: "Cross-System Territory Code Reference Crosswalk Integrity"
+    dimension: "RECONCILIATION"
+    target_feed: "partner_media_events"
+    severity: "CRITICAL"
+    failure_category: "DOWNSTREAM_DEPENDENCY"
+    rule_expression: "partner_territory_code IN active_silver_code_crosswalk(domain='TERRITORY') AND canonical_territory IN valid_territory_hierarchy"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-REC-002"
+    rule_name: "Cross-System Regulatory Rating & Channel Reference Integrity"
+    dimension: "RECONCILIATION"
+    target_feed: "partner_media_events"
+    severity: "CRITICAL"
+    failure_category: "DOWNSTREAM_DEPENDENCY"
+    rule_expression: "partner_rating_code IN active_silver_code_crosswalk(domain='RATING') AND partner_channel_code IN active_silver_code_crosswalk(domain='CHANNEL')"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-REC-003"
+    rule_name: "Master Territory & Channel Parent-Child Hierarchy Acyclic & Non-Orphan Check"
+    dimension: "RECONCILIATION"
+    target_feed: "erp_territories_hierarchy"
+    severity: "CRITICAL"
+    failure_category: "SOURCE_DATA_DEFECT"
+    rule_expression: "NO_PARENT_CYCLES AND ALL_NON_ROOT_PARENTS_EXIST"
+    threshold: 1.00
+    active: true
+
+  - rule_id: "DQ-REC-004"
+    rule_name: "Bronze-to-Silver-to-Gold Row & Financial Conservation Check"
+    dimension: "RECONCILIATION"
+    target_feed: "all_feeds"
+    severity: "CRITICAL"
+    failure_category: "TRANSIENT_TECHNICAL"
+    rule_expression: "bronze_ingested == silver_valid + silver_dedup_dropped + silver_quarantined AND ABS(bronze_rev - (valid_rev + dedup_rev + quarantine_rev)) < 0.01"
+    threshold: 1.00
+    active: true

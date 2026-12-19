@@ -1,0 +1,222 @@
+{
+  "backend_mode": "sqlite",
+  "catalog": "amit_kundu",
+  "medallion_schemas": {
+    "bronze": "amit_kundu.bronze",
+    "silver": "amit_kundu.silver",
+    "gold": "amit_kundu.gold"
+  },
+  "volume_root": "/Volumes/amit_kundu/bronze/raw_landing",
+  "warehouse_id": "382502c37179ac03",
+  "generated_batches": {
+    "batch_001_happy": {
+      "normal_valid": 286,
+      "late_within_grace": 6,
+      "exact_duplicates": 8,
+      "quarantined": 0
+    },
+    "batch_002_fault": {
+      "normal_valid": 210,
+      "schema_evolution_valid": 18,
+      "delayed_72h_valid": 18,
+      "duplicate_burst": 28,
+      "unmapped_reference_quarantine": 14,
+      "broken_hierarchy_quarantine": 10,
+      "source_defect_quarantine": 22
+    }
+  },
+  "run1_happy": {
+    "ingest_run_id": "RUN-BATCH_001_HAPPY-090412-9AB0",
+    "status": "SUCCESS",
+    "reconciliation": {
+      "recon_id": "REC-RUN-BATCH_001_HAPPY-090412-9AB0",
+      "ingest_run_id": "RUN-BATCH_001_HAPPY-090412-9AB0",
+      "batch_id": "batch_001_happy",
+      "source_feed": "partner_media_events",
+      "file_records_count": 300,
+      "bronze_ingested_count": 300,
+      "bronze_idempotent_skipped_count": 0,
+      "silver_valid_count": 292,
+      "silver_dedup_dropped_count": 8,
+      "silver_quarantined_count": 0,
+      "gold_curated_count": 292,
+      "row_conservation_balanced": true,
+      "row_variance": 0,
+      "bronze_gross_revenue_usd": 1117076.89,
+      "silver_valid_revenue_usd": 1084405.97,
+      "silver_dedup_revenue_usd": 32670.92,
+      "silver_quarantine_revenue_usd": 0.0,
+      "financial_conservation_balanced": true,
+      "financial_variance_usd": 0.0,
+      "recon_status": "BALANCED_100_PCT",
+      "audited_at": "2026-12-19T09:04:13Z"
+    }
+  },
+  "run1_idempotent_retry": {
+    "ingest_run_id": "RUN-BATCH_001_HAPPY-090413-4495",
+    "status": "IDEMPOTENT_NOOP",
+    "idempotent_skipped": 300,
+    "gold_before_retry": 292,
+    "gold_after_retry": 292
+  },
+  "run2_fault": {
+    "ingest_run_id": "RUN-BATCH_002_FAULT-090413-5F1E",
+    "status": "COMPLETED_WITH_QUARANTINE",
+    "reconciliation": {
+      "recon_id": "REC-RUN-BATCH_002_FAULT-090413-5F1E",
+      "ingest_run_id": "RUN-BATCH_002_FAULT-090413-5F1E",
+      "batch_id": "batch_002_fault",
+      "source_feed": "partner_media_events",
+      "file_records_count": 320,
+      "bronze_ingested_count": 320,
+      "bronze_idempotent_skipped_count": 0,
+      "silver_valid_count": 246,
+      "silver_dedup_dropped_count": 28,
+      "silver_quarantined_count": 46,
+      "gold_curated_count": 246,
+      "row_conservation_balanced": true,
+      "row_variance": 0,
+      "bronze_gross_revenue_usd": 1462402.96,
+      "silver_valid_revenue_usd": 949272.8,
+      "silver_dedup_revenue_usd": 101768.37,
+      "silver_quarantine_revenue_usd": 411361.79,
+      "financial_conservation_balanced": true,
+      "financial_variance_usd": 0.0,
+      "recon_status": "BALANCED_100_PCT",
+      "audited_at": "2026-12-19T09:04:13Z"
+    },
+    "batch_anomaly": {
+      "batch_id": "batch_002_fault",
+      "ingest_run_id": "RUN-BATCH_002_FAULT-090413-5F1E",
+      "defect_rate": 0.1437,
+      "duplicate_rate": 0.0875,
+      "schema_drift_rate": 0.0813,
+      "unmapped_ref_rate": 0.075,
+      "freshness_p95_lag_hours": 74.09,
+      "revenue_at_risk_share": 0.2813,
+      "robust_z_max": 139.4,
+      "isolation_anomaly_score": 54.19,
+      "composite_batch_risk_score": 79.39,
+      "is_anomalous": true,
+      "anomaly_drivers": "defect_rate (z=46.4, val=0.144); duplicate_rate (z=10.7, val=0.087); schema_drift_rate (z=40.6, val=0.081); unmapped_ref_rate (z=37.2, val=0.075); freshness_p95_lag_hours (z=33.9, val=74.090); revenue_at_risk_share (z=139.4, val=0.281)",
+      "scored_at": "2026-12-19T09:04:14Z"
+    },
+    "ds_validation": {
+      "eval_id": "EVAL-28E0419DB1",
+      "model_version": "iforest_oprisk_v1.2",
+      "evaluated_records": 46,
+      "positive_high_risk_count": 28,
+      "precision_score": 1.0,
+      "recall_score": 1.0,
+      "f1_score": 1.0,
+      "roc_auc_score": 1.0,
+      "true_positives": 28,
+      "false_positives": 0,
+      "true_negatives": 18,
+      "false_negatives": 0,
+      "top10_revenue_capture_ml_pct": 42.02,
+      "top10_revenue_capture_fifo_pct": 18.28,
+      "prioritization_lift_pct": 23.74,
+      "validation_notes": "Evaluated 46 quarantined exceptions against synthetic ground-truth high-risk fault labels. Top-10 ML+Risk queue captures 42.0% of revenue exposure vs 18.3% FIFO (+23.7 pp lift).",
+      "evaluated_at": "2026-12-19T09:04:15Z"
+    },
+    "incident_summary": {
+      "incident_id": "INC-BATCH_002_FAULT-9B4328",
+      "ingest_run_id": "RUN-BATCH_002_FAULT-090413-5F1E",
+      "batch_id": "batch_002_fault",
+      "severity": "CRITICAL",
+      "primary_failure_category": "DOWNSTREAM_DEPENDENCY",
+      "ai_model_used": "deterministic_evidence_engine",
+      "generation_mode": "DETERMINISTIC_GROUNDED",
+      "executive_summary": "Incident detected in batch_002_fault (run RUN-BATCH_002_FAULT-090413-5F1E): Batch Anomaly Score surged to 79.39/100. Out of 320 incoming events, 246 valid events ($949,272.80) safely reached Gold, 28 duplicate burst records were deduplicated, and 46 defective/unmapped records ($411,361.79 exposure) were isolated in silver_quarantine_exceptions with 100% row & financial conservation.",
+      "root_cause_diagnosis": "Multi-class root-cause separation triggered rules DQ-SCH-001, DQ-SCH-002, DQ-CMP-001, DQ-CMP-002, DQ-UNQ-001, DQ-FRS-001, DQ-REC-001, DQ-REC-002, DQ-REC-003: (1) DOWNSTREAM_DEPENDENCY \u2014 unmapped partner codes (TERR_NORDICS_BALTIC_X9) and broken ERP territory hierarchy updates (EMEA_BENELUX (HIERARCHY_CYCLE: EMEA_BENELUX -> BENELUX -> EMEA_BENELUX); LATAM_SOUTH (ORPHAN_PARENT: missing parent 'UNKNOWN_REGION_99'); BENELUX (HIERARCHY_CYCLE: BENELUX -> EMEA_BENELUX -> BENELUX); BR (ORPHAN_PARENT: missing parent 'UNKNOWN_REGION_99')); (2) SCHEMA_EVOLUTION \u2014 STREAMFLIX_EU v2.1-beta introduced unexpected fields (drm_tier_code, ad_pod_position) captured in Bronze/Silver metadata without dropping valid revenue; (3) SOURCE_DATA_DEFECT & TRANSIENT_TECHNICAL \u2014 malformed negative/null records quarantined and duplicate burst / 72h delayed drop flagged.",
+      "business_impact_summary": "$411,361.79 USD gross/royalty exposure is held safely in quarantine across 46 records (zero Gold corruption, 100% reconciliation verified). Top CRITICAL exceptions involve Nordic/UK rights and Benelux/Brazil territory hierarchy dependencies.",
+      "recommended_next_action": "1) Run Safe Test Mode (Dry-Run) in the Controlled Remediation Console to preview adding temporary approved crosswalk mappings (TERR_NORDICS_BALTIC_X9 -> SE_NO_FI, UK-NI-2026 -> GB, TV-14-PLUS-V2 -> TV-14) and restoring parent pointers (EMEA_BENELUX -> EMEA, LATAM_SOUTH -> LATAM). 2) Obtain Data Steward human approval (APPROVED) before replaying eligible quarantined records; keep corrupt negative/malformed source-defect rows quarantined for partner re-issuance.",
+      "supporting_metrics_json": "{\"ingest_run_id\": \"RUN-BATCH_002_FAULT-090413-5F1E\", \"batch_id\": \"batch_002_fault\", \"run_status\": \"COMPLETED_WITH_QUARANTINE\", \"dominant_failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"records_in_batch\": 320, \"records_valid_gold\": 246, \"records_quarantined\": 46, \"records_dedup_or_skipped\": 28, \"revenue_curated_usd\": 949272.8, \"revenue_at_risk_usd\": 411361.79, \"reconciliation_balanced\": true, \"batch_anomaly_score\": 79.39, \"batch_is_anomalous\": true, \"anomaly_drivers\": \"defect_rate (z=46.4, val=0.144); duplicate_rate (z=10.7, val=0.087); schema_drift_rate (z=40.6, val=0.081); unmapped_ref_rate (z=37.2, val=0.075); freshness_p95_lag_hours (z=33.9, val=74.090); revenue_at_risk_share (z=139.4, val=0.281)\", \"breached_dq_rules\": [{\"rule_id\": \"DQ-SCH-001\", \"dimension\": \"SCHEMA\", \"failure_category\": \"SCHEMA_EVOLUTION\", \"pass_rate\": 0.9187, \"records_failed\": 26, \"status\": \"WARN\", \"details\": \"Evaluated 320 items: 294 passed, 26 failed (pass_rate=91.87%, threshold=99.00%)\"}, {\"rule_id\": \"DQ-SCH-002\", \"dimension\": \"SCHEMA\", \"failure_category\": \"SOURCE_DATA_DEFECT\", \"pass_rate\": 0.9844, \"records_failed\": 5, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 315 passed, 5 failed (pass_rate=98.44%, threshold=100.00%)\"}, {\"rule_id\": \"DQ-CMP-001\", \"dimension\": \"COMPLETENESS\", \"failure_category\": \"SOURCE_DATA_DEFECT\", \"pass_rate\": 0.9906, \"records_failed\": 3, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 317 passed, 3 failed (pass_rate=99.06%, threshold=100.00%)\"}, {\"rule_id\": \"DQ-CMP-002\", \"dimension\": \"COMPLETENESS\", \"failure_category\": \"SOURCE_DATA_DEFECT\", \"pass_rate\": 0.9563, \"records_failed\": 14, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 306 passed, 14 failed (pass_rate=95.63%, threshold=100.00%)\"}, {\"rule_id\": \"DQ-UNQ-001\", \"dimension\": \"UNIQUENESS\", \"failure_category\": \"TRANSIENT_TECHNICAL\", \"pass_rate\": 0.9125, \"records_failed\": 28, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 292 passed, 28 failed (pass_rate=91.25%, threshold=92.00%)\"}, {\"rule_id\": \"DQ-FRS-001\", \"dimension\": \"FRESHNESS\", \"failure_category\": \"TRANSIENT_TECHNICAL\", \"pass_rate\": 0.9062, \"records_failed\": 30, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 290 passed, 30 failed (pass_rate=90.62%, threshold=95.00%)\"}, {\"rule_id\": \"DQ-REC-001\", \"dimension\": \"RECONCILIATION\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"pass_rate\": 0.925, \"records_failed\": 24, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 296 passed, 24 failed (pass_rate=92.50%, threshold=100.00%)\"}, {\"rule_id\": \"DQ-REC-002\", \"dimension\": \"RECONCILIATION\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"pass_rate\": 0.975, \"records_failed\": 8, \"status\": \"FAIL\", \"details\": \"Evaluated 320 items: 312 passed, 8 failed (pass_rate=97.50%, threshold=100.00%)\"}, {\"rule_id\": \"DQ-REC-003\", \"dimension\": \"RECONCILIATION\", \"failure_category\": \"SOURCE_DATA_DEFECT\", \"pass_rate\": 0.8095, \"records_failed\": 4, \"status\": \"FAIL\", \"details\": \"Evaluated 21 items: 17 passed, 4 failed (pass_rate=80.95%, threshold=100.00%)\"}], \"broken_hierarchy_nodes\": [{\"territory_code\": \"EMEA_BENELUX\", \"parent_territory_code\": \"BENELUX\", \"validation_issue\": \"HIERARCHY_CYCLE: EMEA_BENELUX -> BENELUX -> EMEA_BENELUX\"}, {\"territory_code\": \"LATAM_SOUTH\", \"parent_territory_code\": \"UNKNOWN_REGION_99\", \"validation_issue\": \"ORPHAN_PARENT: missing parent 'UNKNOWN_REGION_99'\"}, {\"territory_code\": \"BENELUX\", \"parent_territory_code\": \"EMEA_BENELUX\", \"validation_issue\": \"HIERARCHY_CYCLE: BENELUX -> EMEA_BENELUX -> BENELUX\"}, {\"territory_code\": \"BR\", \"parent_territory_code\": \"LATAM_SOUTH\", \"validation_issue\": \"ORPHAN_PARENT: missing parent 'UNKNOWN_REGION_99'\"}], \"top_risk_exceptions\": [{\"record_id\": \"REC-B2-0279\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 98.36, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 22299.21}, {\"record_id\": \"REC-B2-0277\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 97.54, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 29590.17}, {\"record_id\": \"REC-B2-0280\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 97.5, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 24875.69}, {\"record_id\": \"REC-B2-0281\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 97.23, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 20944.78}, {\"record_id\": \"REC-B2-0276\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 96.45, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 30210.37}, {\"record_id\": \"REC-B2-0282\", \"partner_id\": \"STREAMFLIX_EU\", \"failure_category\": \"DOWNSTREAM_DEPENDENCY\", \"unmapped_code\": \"TERR_NORDICS_BALTIC_X9\", \"operational_risk_score\": 95.18, \"risk_tier\": \"CRITICAL\", \"revenue_at_risk_usd\": 26795.18}]}",
+      "grounded_citations_json": "{\"reconciliation_equation\": \"Bronze(320) == Gold_Valid(246) + Dedup(28) + Quarantine(46)\", \"breached_rule_ids\": [\"DQ-SCH-001\", \"DQ-SCH-002\", \"DQ-CMP-001\", \"DQ-CMP-002\", \"DQ-UNQ-001\", \"DQ-FRS-001\", \"DQ-REC-001\", \"DQ-REC-002\", \"DQ-REC-003\"], \"top_exception_record_ids\": [\"REC-B2-0279\", \"REC-B2-0277\", \"REC-B2-0280\", \"REC-B2-0281\", \"REC-B2-0276\", \"REC-B2-0282\"], \"ai_gateway_endpoint\": \"https://dbc-a1adf718-02a7.cloud.databricks.com/ai-gateway/mlflow/v1\"}",
+      "requires_human_approval": true,
+      "created_at": "2026-12-19T09:04:15Z"
+    }
+  },
+  "governance_dry_run": {
+    "action_id": "ACT-DRYRUN-42269AB2",
+    "mutated_production": false,
+    "gold_before_dryrun": 538,
+    "gold_after_dryrun": 538,
+    "impact_preview": {
+      "batch_id": "batch_002_fault",
+      "open_quarantine_evaluated": 46,
+      "eligible_records_recovered": 24,
+      "remaining_source_defects_isolated": 22,
+      "projected_gold_row_delta": 24,
+      "projected_recovered_gross_revenue_usd": 351956.61,
+      "projected_recovered_royalty_usd": 124289.13,
+      "remaining_quarantined_revenue_usd": 59405.18,
+      "hierarchy_cycles_remaining": 0,
+      "sample_recovered_record_ids": [
+        "REC-B2-0275",
+        "REC-B2-0276",
+        "REC-B2-0277",
+        "REC-B2-0278",
+        "REC-B2-0279",
+        "REC-B2-0280",
+        "REC-B2-0281",
+        "REC-B2-0282"
+      ]
+    }
+  },
+  "governance_approved_execution": {
+    "action_id": "ACT-GOV-DFFBECA2",
+    "approval_status": "EXECUTED",
+    "eligible_records_promoted": 24,
+    "remaining_quarantined_source_defects": 22,
+    "recovered_gross_revenue_usd": 351956.61,
+    "before_state": {
+      "batch_id": "batch_002_fault",
+      "gold_curated_rows": 246,
+      "gold_gross_revenue_usd": 949272.8,
+      "open_quarantine_rows": 46,
+      "open_quarantine_revenue_usd": 411361.79,
+      "active_crosswalk_rows": 31
+    },
+    "after_state": {
+      "batch_id": "batch_002_fault",
+      "gold_curated_rows": 270,
+      "gold_gross_revenue_usd": 1301229.41,
+      "open_quarantine_rows": 22,
+      "open_quarantine_revenue_usd": 59405.18,
+      "active_crosswalk_rows": 34
+    }
+  },
+  "table_row_counts": {
+    "meta_dq_rules": 10,
+    "bronze_reference_extracts": 134,
+    "bronze_partner_events": 620,
+    "silver_dim_territory_hierarchy": 21,
+    "silver_dim_channel_hierarchy": 10,
+    "silver_code_crosswalk": 34,
+    "silver_media_events_valid": 562,
+    "silver_quarantine_exceptions": 46,
+    "gold_dim_reference_hierarchy": 36,
+    "gold_media_ops_curated": 562,
+    "gold_dq_check_results": 20,
+    "gold_reconciliation_audit": 4,
+    "gold_pipeline_runs": 4,
+    "pipeline_structured_logs": 8,
+    "gold_exception_risk_scores": 46,
+    "gold_batch_anomaly_scores": 2,
+    "gold_ds_model_validation": 1,
+    "gold_incident_summaries": 2,
+    "governance_approval_audit": 2
+  },
+  "sample_traces": {
+    "REC-B2-0275_remediated": {
+      "trace_id": "TRC-FAULT-REC-B2-0275",
+      "final_disposition": "QUARANTINED_THEN_REMEDIATED_TO_GOLD"
+    },
+    "REC-B2-0299_isolated_defect": {
+      "trace_id": "TRC-FAULT-REC-B2-0299",
+      "final_disposition": "ISOLATED_IN_QUARANTINE (SOURCE_DATA_DEFECT)"
+    }
+  }
+}

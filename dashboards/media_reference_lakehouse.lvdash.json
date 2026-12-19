@@ -1,0 +1,932 @@
+{
+  "datasets": [
+    {
+      "name": "ds_business_kpis",
+      "displayName": "Executive Settlement & Reliability KPIs",
+      "queryLines": [
+        "SELECT\n",
+        "  (SELECT ROUND(COALESCE(SUM(gross_revenue_usd), 0.0), 2) FROM amit_kundu.gold.gold_media_ops_curated) AS published_revenue_usd,\n",
+        "  (SELECT ROUND(COALESCE(SUM(ABS(gross_revenue_usd)), 0.0), 2) FROM amit_kundu.silver.silver_quarantine_exceptions WHERE remediation_status IN ('OPEN', 'DRY_RUN_TESTED')) AS open_quarantine_usd,\n",
+        "  (SELECT ROUND(AVG(pass_rate), 4) FROM amit_kundu.gold.gold_dq_check_results) AS overall_dq_pass_rate,\n",
+        "  (SELECT AVG(CASE WHEN row_conservation_balanced AND financial_conservation_balanced THEN 1.0 ELSE 0.0 END) FROM amit_kundu.gold.gold_reconciliation_audit) AS reconciliation_rate\n"
+      ]
+    },
+    {
+      "name": "ds_dq_dimensions",
+      "displayName": "Data Quality by Dimension",
+      "queryLines": [
+        "SELECT\n",
+        "  batch_id,\n",
+        "  dimension,\n",
+        "  ROUND(AVG(pass_rate), 4) AS pass_rate,\n",
+        "  SUM(records_failed) AS affected_records\n",
+        "FROM amit_kundu.gold.gold_dq_check_results\n",
+        "GROUP BY batch_id, dimension\n",
+        "ORDER BY batch_id, dimension\n"
+      ]
+    },
+    {
+      "name": "ds_issue_breakdown",
+      "displayName": "Affected Records by Root-Cause Category",
+      "queryLines": [
+        "SELECT\n",
+        "  CASE failure_category\n",
+        "    WHEN 'DOWNSTREAM_DEPENDENCY' THEN 'Downstream Reference / Hierarchy'\n",
+        "    WHEN 'SOURCE_DATA_DEFECT' THEN 'Source Data Defect'\n",
+        "    WHEN 'SCHEMA_EVOLUTION' THEN 'Partner Schema Drift'\n",
+        "    WHEN 'TRANSIENT_TECHNICAL' THEN 'Duplicates & Late Feeds'\n",
+        "    ELSE failure_category\n",
+        "  END AS issue_category,\n",
+        "  batch_id,\n",
+        "  SUM(records_failed) AS affected_records\n",
+        "FROM amit_kundu.gold.gold_dq_check_results\n",
+        "WHERE records_failed > 0\n",
+        "GROUP BY failure_category, batch_id\n",
+        "ORDER BY affected_records DESC\n"
+      ]
+    },
+    {
+      "name": "ds_pipeline_health",
+      "displayName": "Pipeline Health & Financial Reconciliation",
+      "queryLines": [
+        "SELECT\n",
+        "  p.batch_id,\n",
+        "  p.run_mode,\n",
+        "  p.status,\n",
+        "  p.records_in_batch,\n",
+        "  p.records_valid_gold,\n",
+        "  p.records_dedup_or_skipped,\n",
+        "  p.records_quarantined,\n",
+        "  p.revenue_curated_usd,\n",
+        "  p.revenue_at_risk_usd,\n",
+        "  p.batch_anomaly_score,\n",
+        "  COALESCE(r.recon_status, 'BALANCED_100_PCT') AS reconciliation_status\n",
+        "FROM amit_kundu.gold.gold_pipeline_runs p\n",
+        "LEFT JOIN amit_kundu.gold.gold_reconciliation_audit r\n",
+        "  ON p.ingest_run_id = r.ingest_run_id\n",
+        "ORDER BY p.started_at DESC\n"
+      ]
+    },
+    {
+      "name": "ds_affected_records",
+      "displayName": "Affected Partner Records & Quarantine Priority",
+      "queryLines": [
+        "SELECT\n",
+        "  r.record_id,\n",
+        "  r.batch_id,\n",
+        "  r.partner_id,\n",
+        "  CASE r.failure_category\n",
+        "    WHEN 'DOWNSTREAM_DEPENDENCY' THEN 'Unmapped Code / Broken Hierarchy'\n",
+        "    WHEN 'SOURCE_DATA_DEFECT' THEN 'Corrupt Source Value'\n",
+        "    ELSE r.failure_category\n",
+        "  END AS root_cause,\n",
+        "  COALESCE(NULLIF(r.unmapped_code, ''), 'Source Payload Value') AS affected_code_or_field,\n",
+        "  r.risk_tier,\n",
+        "  r.operational_risk_score,\n",
+        "  r.revenue_at_risk_usd,\n",
+        "  q.remediation_status\n",
+        "FROM amit_kundu.gold.gold_exception_risk_scores r\n",
+        "LEFT JOIN amit_kundu.silver.silver_quarantine_exceptions q\n",
+        "  ON r.record_id = q.record_id\n",
+        "ORDER BY r.operational_risk_score DESC\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Operations & Data Quality",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "header-title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Media Rights, Reference & Royalty Operations Overview\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "header-subtitle",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Live visibility into published partner revenue, quarantined settlement exposure, data quality across 5 dimensions, and end-to-end record accounting."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-published-revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_business_kpis",
+                  "fields": [
+                    {
+                      "name": "published_revenue_usd",
+                      "expression": "`published_revenue_usd`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "published_revenue_usd",
+                  "displayName": "Published Gold Revenue",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Trusted Published Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-open-quarantine",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_business_kpis",
+                  "fields": [
+                    {
+                      "name": "open_quarantine_usd",
+                      "expression": "`open_quarantine_usd`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "open_quarantine_usd",
+                  "displayName": "Held in Quarantine",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Open Quarantine Exposure"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-dq-pass-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_business_kpis",
+                  "fields": [
+                    {
+                      "name": "overall_dq_pass_rate",
+                      "expression": "`overall_dq_pass_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "overall_dq_pass_rate",
+                  "displayName": "Average Rule Pass Rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data Quality Pass Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-reconciliation",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_business_kpis",
+                  "fields": [
+                    {
+                      "name": "reconciliation_rate",
+                      "expression": "`reconciliation_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "reconciliation_rate",
+                  "displayName": "Zero Unaccounted Rows/USD",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reconciliation Balance"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "chart-dq-by-dimension",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_dq_dimensions",
+                  "fields": [
+                    {
+                      "name": "dimension",
+                      "expression": "`dimension`"
+                    },
+                    {
+                      "name": "pass_rate",
+                      "expression": "`pass_rate`"
+                    },
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "mark": {
+                "layout": "group"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "dimension",
+                  "displayName": "Quality Dimension",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "pass_rate",
+                  "displayName": "Pass Rate",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "batch_id",
+                  "displayName": "Batch",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "batch_001_happy",
+                        "color": "#009E73"
+                      },
+                      {
+                        "value": "batch_002_fault",
+                        "color": "#E69F00"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data Quality Pass Rate by Dimension"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "chart-issues-by-root-cause",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_issue_breakdown",
+                  "fields": [
+                    {
+                      "name": "issue_category",
+                      "expression": "`issue_category`"
+                    },
+                    {
+                      "name": "affected_records",
+                      "expression": "`affected_records`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "issue_category",
+                  "displayName": "Issue Root Cause",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "affected_records",
+                  "displayName": "Affected Records",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "issue_category",
+                  "displayName": "Root Cause",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Downstream Reference / Hierarchy",
+                        "color": "#D55E00"
+                      },
+                      {
+                        "value": "Source Data Defect",
+                        "color": "#CC79A7"
+                      },
+                      {
+                        "value": "Partner Schema Drift",
+                        "color": "#E69F00"
+                      },
+                      {
+                        "value": "Duplicates & Late Feeds",
+                        "color": "#0072B2"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Affected Records by Root-Cause Category"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "table-pipeline-health",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_pipeline_health",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "run_mode",
+                      "expression": "`run_mode`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "records_in_batch",
+                      "expression": "`records_in_batch`"
+                    },
+                    {
+                      "name": "records_valid_gold",
+                      "expression": "`records_valid_gold`"
+                    },
+                    {
+                      "name": "records_dedup_or_skipped",
+                      "expression": "`records_dedup_or_skipped`"
+                    },
+                    {
+                      "name": "records_quarantined",
+                      "expression": "`records_quarantined`"
+                    },
+                    {
+                      "name": "revenue_curated_usd",
+                      "expression": "`revenue_curated_usd`"
+                    },
+                    {
+                      "name": "revenue_at_risk_usd",
+                      "expression": "`revenue_at_risk_usd`"
+                    },
+                    {
+                      "name": "batch_anomaly_score",
+                      "expression": "`batch_anomaly_score`"
+                    },
+                    {
+                      "name": "reconciliation_status",
+                      "expression": "`reconciliation_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch"
+                  },
+                  {
+                    "fieldName": "run_mode",
+                    "displayName": "Run Type"
+                  },
+                  {
+                    "fieldName": "status",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "records_in_batch",
+                    "displayName": "Total Records"
+                  },
+                  {
+                    "fieldName": "records_valid_gold",
+                    "displayName": "Published to Gold"
+                  },
+                  {
+                    "fieldName": "records_dedup_or_skipped",
+                    "displayName": "Duplicates / Retry Skipped"
+                  },
+                  {
+                    "fieldName": "records_quarantined",
+                    "displayName": "Quarantined"
+                  },
+                  {
+                    "fieldName": "revenue_curated_usd",
+                    "displayName": "Published Revenue",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "revenue_at_risk_usd",
+                    "displayName": "Quarantined Exposure",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "batch_anomaly_score",
+                    "displayName": "Batch Risk Score",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "reconciliation_status",
+                    "displayName": "Reconciliation"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Pipeline Run Health & Financial Reconciliation"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "table-affected-records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_affected_records",
+                  "fields": [
+                    {
+                      "name": "record_id",
+                      "expression": "`record_id`"
+                    },
+                    {
+                      "name": "partner_id",
+                      "expression": "`partner_id`"
+                    },
+                    {
+                      "name": "root_cause",
+                      "expression": "`root_cause`"
+                    },
+                    {
+                      "name": "affected_code_or_field",
+                      "expression": "`affected_code_or_field`"
+                    },
+                    {
+                      "name": "risk_tier",
+                      "expression": "`risk_tier`"
+                    },
+                    {
+                      "name": "operational_risk_score",
+                      "expression": "`operational_risk_score`"
+                    },
+                    {
+                      "name": "revenue_at_risk_usd",
+                      "expression": "`revenue_at_risk_usd`"
+                    },
+                    {
+                      "name": "remediation_status",
+                      "expression": "`remediation_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "record_id",
+                    "displayName": "Record ID"
+                  },
+                  {
+                    "fieldName": "partner_id",
+                    "displayName": "Partner"
+                  },
+                  {
+                    "fieldName": "root_cause",
+                    "displayName": "Root Cause"
+                  },
+                  {
+                    "fieldName": "affected_code_or_field",
+                    "displayName": "Affected Code / Field"
+                  },
+                  {
+                    "fieldName": "risk_tier",
+                    "displayName": "Priority Tier"
+                  },
+                  {
+                    "fieldName": "operational_risk_score",
+                    "displayName": "Risk Score (0-100)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "revenue_at_risk_usd",
+                    "displayName": "Revenue Exposure",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "remediation_status",
+                    "displayName": "Status"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Affected Partner Records & Quarantine Priority Queue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "displayName": "Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter-batch",
+            "queries": [
+              {
+                "name": "q_dq_batch",
+                "query": {
+                  "datasetName": "ds_dq_dimensions",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_iss_batch",
+                "query": {
+                  "datasetName": "ds_issue_breakdown",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_hlth_batch",
+                "query": {
+                  "datasetName": "ds_pipeline_health",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_rec_batch",
+                "query": {
+                  "datasetName": "ds_affected_records",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch (Quality)",
+                    "queryName": "q_dq_batch"
+                  },
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch (Issues)",
+                    "queryName": "q_iss_batch"
+                  },
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch (Runs)",
+                    "queryName": "q_hlth_batch"
+                  },
+                  {
+                    "fieldName": "batch_id",
+                    "displayName": "Batch (Exceptions)",
+                    "queryName": "q_rec_batch"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Feed Batch"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter-priority",
+            "queries": [
+              {
+                "name": "q_tier",
+                "query": {
+                  "datasetName": "ds_affected_records",
+                  "fields": [
+                    {
+                      "name": "risk_tier",
+                      "expression": "`risk_tier`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "risk_tier",
+                    "displayName": "Priority Tier",
+                    "queryName": "q_tier"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Priority Tier"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F8FAFC",
+        "dark": "#0F172A"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#1E293B"
+      },
+      "widgetBorderColor": {
+        "light": "#E2E8F0",
+        "dark": "#334155"
+      },
+      "fontColor": {
+        "light": "#0F172A",
+        "dark": "#F8FAFC"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#D55E00",
+        "#56B4E9"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}
